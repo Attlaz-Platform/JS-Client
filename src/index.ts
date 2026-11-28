@@ -122,6 +122,8 @@ export {Competitor} from './MarketPulse/Model/Competitor.js';
 export {ProductMatch, ProductMatchStatus} from './MarketPulse/Model/ProductMatch.js';
 export {MatchedVendorProduct} from './MarketPulse/Model/MatchedVendorProduct.js';
 export {CatalogProductWithMatches, PriceProposal} from './MarketPulse/Model/CatalogProductWithMatches.js';
+export {CatalogProductDetail} from './MarketPulse/Model/CatalogProductDetail.js';
+export {MarketPosition} from './MarketPulse/Model/MarketPosition.js';
 export {ReviewMatch, ReviewProduct, ReviewCompetitorProduct} from './MarketPulse/Model/ReviewMatch.js';
 export {TopCompetitor} from './MarketPulse/Model/TopCompetitor.js';
 export {PriceIndexSnapshotEntry} from './MarketPulse/Model/PriceIndexSnapshotEntry.js';

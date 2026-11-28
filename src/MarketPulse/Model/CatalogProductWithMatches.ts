@@ -16,13 +16,20 @@ export type PriceProposal = {
  * the caller, since what counts as margin differs per client.
  */
 export class CatalogProductWithMatches {
+    /** The own vendor product's id. */
     public id: string;
+    /** This product in this catalog; null when the vendor product was never added to the catalog. */
+    public catalogProductId: string | null = null;
     public name: string = '';
+    public sku: string | null = null;
     public image: string | null = null;
     public gtin: string | null = null;
     public brand: string | null = null;
     public url: string | null = null;
     public price: number = 0;
+    /** The price before a promotion; null when not on promotion. */
+    public originalPrice: number | null = null;
+    public currency: string | null = null;
     public costPrice: number | null = null;
     public priceProposal: PriceProposal | null = null;
     public matches: MatchedVendorProduct[] = [];
@@ -49,7 +56,11 @@ export class CatalogProductWithMatches {
 
     public static parse(raw: ApiRecord): CatalogProductWithMatches {
         const product: CatalogProductWithMatches = new CatalogProductWithMatches(raw.id as string);
+        product.catalogProductId = (raw.catalog_product as string | null | undefined) ?? null;
         product.name = (raw.name as string | undefined) ?? '';
+        product.sku = (raw.sku as string | null | undefined) ?? null;
+        product.originalPrice = raw.original_price === null || raw.original_price === undefined ? null : Number(raw.original_price);
+        product.currency = (raw.currency as string | null | undefined) ?? null;
         product.image = (raw.image as string | undefined) ?? null;
         product.gtin = (raw.gtin as string | undefined) ?? null;
         product.brand = (raw.brand as string | undefined) ?? null;

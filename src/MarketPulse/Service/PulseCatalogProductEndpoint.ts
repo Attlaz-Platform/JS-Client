@@ -6,6 +6,7 @@ import {CursorPagination} from '../../Model/Pagination/CursorPagination.js';
 import {CollectionResult} from '../../Model/Result/CollectionResult.js';
 import {ObjectResult} from '../../Model/Result/ObjectResult.js';
 import {Endpoint} from '../../Service/Endpoint.js';
+import {CatalogProductDetail} from '../Model/CatalogProductDetail.js';
 import {CatalogProductWithMatches} from '../Model/CatalogProductWithMatches.js';
 import {PulseCatalogProductFilterOptions} from '../Model/PulseCatalogProductFilterOptions.js';
 import {PulseCatalogProductFilters} from '../Model/PulseCatalogProductFilters.js';
@@ -59,6 +60,24 @@ export class PulseCatalogProductEndpoint extends Endpoint {
         queryString.addPagination(pagination);
 
         return await this.requestCollection(queryString, CatalogProductWithMatches.parse);
+    }
+
+    /** One product with its matches and market position; null when it is not in this catalog. */
+    public async getProduct(
+        catalogId: CatalogId | string,
+        catalogProductId: string,
+        includePending: boolean = false,
+    ): Promise<CatalogProductDetail | null> {
+        const queryString: QueryString = new QueryString(path('/pulse/catalogs/:catalogId/products/:catalogProductId', {
+            catalogId: catalogId.toString(),
+            catalogProductId,
+        }));
+        if (includePending) {
+            queryString.set('include_pending', 'true');
+        }
+        const result: ObjectResult<CatalogProductDetail> = await this.requestObject(queryString, null, CatalogProductDetail.parse, 'GET');
+
+        return result.getData();
     }
 
     public async getFilterOptions(catalogId: CatalogId | string): Promise<PulseCatalogProductFilterOptions> {
