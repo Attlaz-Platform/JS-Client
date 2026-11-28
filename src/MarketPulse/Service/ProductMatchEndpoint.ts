@@ -34,6 +34,9 @@ export class ProductMatchEndpoint extends Endpoint {
         if (filters.ownSearch) {
             queryString.set('own_search', filters.ownSearch);
         }
+        if (filters.ownProduct) {
+            queryString.set('own_product', filters.ownProduct);
+        }
         if (filters.decisionSources && filters.decisionSources.length > 0) {
             queryString.set('decision_source', filters.decisionSources.join(','));
         }
