@@ -31,6 +31,8 @@ export class CatalogProductWithMatches {
     public originalPrice: number | null = null;
     public currency: string | null = null;
     public costPrice: number | null = null;
+    /** Market median from the last recompute, the figure every other view uses; null before one. */
+    public medianCompetitorPrice: number | null = null;
     public priceProposal: PriceProposal | null = null;
     public matches: MatchedVendorProduct[] = [];
 
@@ -43,7 +45,10 @@ export class CatalogProductWithMatches {
         return this.matches.filter((match: MatchedVendorProduct) => !match.isUnconfirmed);
     }
 
-    /** Mean price of the counted competitor products; null when none is counted. */
+    /**
+     * Mean price of the counted competitor products; null when none is counted.
+     * @deprecated Ignores stock, zero prices and one-per-shop; use `medianCompetitorPrice`.
+     */
     public get matchesAveragePrice(): number | null {
         const counted: MatchedVendorProduct[] = this.countedMatches;
         if (counted.length === 0) {
@@ -67,6 +72,7 @@ export class CatalogProductWithMatches {
         product.url = (raw.url as string | undefined) ?? null;
         product.price = parseFloat(raw.price as string) || 0;
         product.costPrice = (raw.cost_price as number | undefined) ?? null;
+        product.medianCompetitorPrice = raw.median_competitor_price === null || raw.median_competitor_price === undefined ? null : Number(raw.median_competitor_price);
 
         const proposal: Record<string, unknown> | null = (raw.price_proposal as Record<string, unknown> | undefined) ?? null;
         product.priceProposal = proposal === null ? null : {
