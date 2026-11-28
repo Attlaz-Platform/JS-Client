@@ -14,8 +14,6 @@ export class MarketPositionGroup {
     public comparedCount: number = 0;
     /** Products with at least one accepted match: what can be compared at all. */
     public matchedCount: number = 0;
-    /** @deprecated Counts by barcode alone, which is not how matching decides; use `matchedCount`. */
-    public matchableCount: number = 0;
     /** Our price against the median competitor price, averaged; −20 is 20% cheaper. Null when none compared. */
     public avgPriceVsMedianPct: number | null = null;
     public bucketCounts: Record<PositionBucket, number> = {very_sharp: 0, sharp: 0, market_rate: 0, expensive: 0, much_more_expensive: 0};
@@ -26,7 +24,6 @@ export class MarketPositionGroup {
         group.productCount = Number(raw.product_count ?? 0);
         group.comparedCount = Number(raw.compared_count ?? 0);
         group.matchedCount = Number(raw.matched_count ?? 0);
-        group.matchableCount = Number(raw.matchable_count ?? 0);
         group.avgPriceVsMedianPct = raw.avg_price_vs_median_pct === null || raw.avg_price_vs_median_pct === undefined ? null : Number(raw.avg_price_vs_median_pct);
         const buckets: Record<string, unknown> = (raw.bucket_counts as Record<string, unknown> | undefined) ?? {};
         for (const bucket of POSITION_BUCKETS) {

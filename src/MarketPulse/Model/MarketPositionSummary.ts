@@ -23,12 +23,6 @@ export class MarketPositionSummary {
     public matchedCount: number = 0;
     /** Products with suggestions waiting in Match review and no accepted match yet. */
     public awaitingReviewCount: number = 0;
-    /** @deprecated Counts by barcode alone, which is not how matching decides; use `matchedCount`. */
-    public matchableCount: number = 0;
-    /** The counted competitor prices, and how many of them a crawl saw within `recentDays`. */
-    public competitorPriceCount: number = 0;
-    public recentCompetitorPriceCount: number = 0;
-    public recentDays: number = 0;
     public priceHistoryFrom: Date | null = null;
 
     public static parse(raw: ApiRecord): MarketPositionSummary {
@@ -44,10 +38,6 @@ export class MarketPositionSummary {
         summary.marketIndexByValue = raw.market_index_by_value === null || raw.market_index_by_value === undefined ? null : Number(raw.market_index_by_value);
         summary.matchedCount = Number(raw.matched_count ?? 0);
         summary.awaitingReviewCount = Number(raw.awaiting_review_count ?? 0);
-        summary.matchableCount = Number(raw.matchable_count ?? 0);
-        summary.competitorPriceCount = Number(raw.competitor_price_count ?? 0);
-        summary.recentCompetitorPriceCount = Number(raw.recent_competitor_price_count ?? 0);
-        summary.recentDays = Number(raw.recent_days ?? 0);
         summary.priceHistoryFrom = raw.price_history_from ? new Date(raw.price_history_from as string) : null;
 
         return summary;
