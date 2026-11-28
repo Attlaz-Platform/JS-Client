@@ -12,7 +12,9 @@ export class MarketPositionGroup {
     public productCount: number = 0;
     /** Of those, the ones with at least one counted competitor; the average and buckets cover only these. */
     public comparedCount: number = 0;
-    /** Active products whose barcode a tracked competitor also sells: what could be compared at all. */
+    /** Products with at least one accepted match: what can be compared at all. */
+    public matchedCount: number = 0;
+    /** @deprecated Counts by barcode alone, which is not how matching decides; use `matchedCount`. */
     public matchableCount: number = 0;
     /** Our price against the median competitor price, averaged; −20 is 20% cheaper. Null when none compared. */
     public avgPriceVsMedianPct: number | null = null;
@@ -23,6 +25,7 @@ export class MarketPositionGroup {
         group.groupValue = (raw.group_value as string | null | undefined) ?? null;
         group.productCount = Number(raw.product_count ?? 0);
         group.comparedCount = Number(raw.compared_count ?? 0);
+        group.matchedCount = Number(raw.matched_count ?? 0);
         group.matchableCount = Number(raw.matchable_count ?? 0);
         group.avgPriceVsMedianPct = raw.avg_price_vs_median_pct === null || raw.avg_price_vs_median_pct === undefined ? null : Number(raw.avg_price_vs_median_pct);
         const buckets: Record<string, unknown> = (raw.bucket_counts as Record<string, unknown> | undefined) ?? {};

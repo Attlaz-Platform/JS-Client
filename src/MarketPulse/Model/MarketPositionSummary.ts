@@ -16,7 +16,14 @@ export class MarketPositionSummary {
     public marketIndex: number | null = null;
     /** By value: the sum of our prices ÷ the sum of the median competitor prices × 100. */
     public marketIndexByValue: number | null = null;
-    /** Active products whose barcode a tracked competitor also sells: the ones that can be compared. */
+    /**
+     * Products with at least one accepted match: the ones that can be compared. The same products the
+     * Products list shows under "Has matches: accepted".
+     */
+    public matchedCount: number = 0;
+    /** Products with suggestions waiting in Match review and no accepted match yet. */
+    public awaitingReviewCount: number = 0;
+    /** @deprecated Counts by barcode alone, which is not how matching decides; use `matchedCount`. */
     public matchableCount: number = 0;
     /** The counted competitor prices, and how many of them a crawl saw within `recentDays`. */
     public competitorPriceCount: number = 0;
@@ -35,6 +42,8 @@ export class MarketPositionSummary {
         summary.computedAt = raw.computed_at ? new Date(raw.computed_at as string) : null;
         summary.marketIndex = raw.market_index === null || raw.market_index === undefined ? null : Number(raw.market_index);
         summary.marketIndexByValue = raw.market_index_by_value === null || raw.market_index_by_value === undefined ? null : Number(raw.market_index_by_value);
+        summary.matchedCount = Number(raw.matched_count ?? 0);
+        summary.awaitingReviewCount = Number(raw.awaiting_review_count ?? 0);
         summary.matchableCount = Number(raw.matchable_count ?? 0);
         summary.competitorPriceCount = Number(raw.competitor_price_count ?? 0);
         summary.recentCompetitorPriceCount = Number(raw.recent_competitor_price_count ?? 0);
