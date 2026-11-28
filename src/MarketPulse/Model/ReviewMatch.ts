@@ -1,4 +1,5 @@
 import {ApiRecord} from '../../Model/ApiRecord.js';
+import {MatchDecisionRule} from './MatchDecisionRule.js';
 import {MatchDecisionSource} from './MatchDecisionSource.js';
 import {ProductMatchStatus} from './ProductMatch.js';
 
@@ -43,6 +44,8 @@ export class ReviewMatch {
     /** Who made the current decision; null only on rows that predate recording it. */
     public decisionSource: MatchDecisionSource | null = null;
     public decidedAt: Date | null = null;
+    /** Which rule accepted it without a person; null on a person's decision or when not accepted. */
+    public decisionRule: MatchDecisionRule | null = null;
     public own: ReviewProduct;
     public competitor: ReviewCompetitorProduct;
 
@@ -79,6 +82,7 @@ export class ReviewMatch {
         match.createdAt = raw.created_at ? new Date(raw.created_at as string) : null;
         match.decisionSource = (raw.decision_source as MatchDecisionSource | undefined) ?? null;
         match.decidedAt = raw.decided_at ? new Date(raw.decided_at as string) : null;
+        match.decisionRule = (raw.decision_rule as MatchDecisionRule | undefined) ?? null;
 
         return match;
     }

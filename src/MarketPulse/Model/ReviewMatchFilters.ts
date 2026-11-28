@@ -1,3 +1,4 @@
+import {MatchDecisionRule} from './MatchDecisionRule.js';
 import {MatchDecisionSource} from './MatchDecisionSource.js';
 
 /** Unknown confidence sorts last in both confidence orders. */
@@ -10,6 +11,7 @@ export type ReviewMatchOrder = 'newest' | 'confidence_desc' | 'confidence_asc';
 export type ReviewMatchFilters = {
     statuses?: string[];
     decisionSources?: MatchDecisionSource[];
+    decisionRules?: MatchDecisionRule[];
     competitor?: string;
     gtin?: string;
     search?: string;

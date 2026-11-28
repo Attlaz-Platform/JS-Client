@@ -132,6 +132,7 @@ export {MatchHistoryBucket} from './MarketPulse/Model/MatchHistoryBucket.js';
 export {MatchHistoryInterval} from './MarketPulse/Model/MatchHistoryInterval.js';
 export {ReviewMatchFilters, ReviewMatchOrder} from './MarketPulse/Model/ReviewMatchFilters.js';
 export {MatchDecisionSource} from './MarketPulse/Model/MatchDecisionSource.js';
+export {MatchDecisionRule} from './MarketPulse/Model/MatchDecisionRule.js';
 export {ProductMatchEndpoint} from './MarketPulse/Service/ProductMatchEndpoint.js';
 export {PulseCatalogProductFilterOptions} from './MarketPulse/Model/PulseCatalogProductFilterOptions.js';
 export {PulseCatalogProductFilters} from './MarketPulse/Model/PulseCatalogProductFilters.js';

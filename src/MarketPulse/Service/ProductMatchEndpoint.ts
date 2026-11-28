@@ -37,6 +37,9 @@ export class ProductMatchEndpoint extends Endpoint {
         if (filters.decisionSources && filters.decisionSources.length > 0) {
             queryString.set('decision_source', filters.decisionSources.join(','));
         }
+        if (filters.decisionRules && filters.decisionRules.length > 0) {
+            queryString.set('decision_rule', filters.decisionRules.join(','));
+        }
         if (filters.order) {
             queryString.set('order', filters.order);
         }
