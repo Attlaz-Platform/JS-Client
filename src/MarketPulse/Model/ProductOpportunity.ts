@@ -55,6 +55,11 @@ export class ProductOpportunity {
     public costPrice: number | null = null;
     /** The product's own currency. Never assume one — see DECISIONS.md (2026-08-08). */
     public currency: string | null = null;
+    /**
+     * How many variants of the product this row stands for. Variants that agree on every value shown
+     * here are listed once, as one of them; 1 for a product listed on its own.
+     */
+    public variantCount: number = 1;
 
     public constructor(id: string, catalogProductId: string, type: OpportunityType) {
         this.id = id;
@@ -83,6 +88,7 @@ export class ProductOpportunity {
         opportunity.productBrand = (raw.product_brand as string | undefined) ?? null;
         opportunity.ownPrice = Number(raw.own_price ?? 0);
         opportunity.currency = (raw.currency as string | undefined) ?? null;
+        opportunity.variantCount = Number(raw.variant_count ?? 1);
 
         return opportunity;
     }
