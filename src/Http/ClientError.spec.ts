@@ -51,3 +51,13 @@ describe('ClientError.fromError', () => {
         expect(ClientError.fromError(new Error('')).message).toBe('Unknown error');
     });
 });
+
+describe('ClientError.byStatus', () => {
+
+    test('a 409 is a known conflict, not an unknown status', () => {
+        const result: ClientError | null = ClientError.byStatus(409, 'Conflict');
+
+        expect(result?.message).toBe('Conflict');
+        expect(result?.httpStatus).toBe(HttpStatus.HTTP_CONFLICT);
+    });
+});

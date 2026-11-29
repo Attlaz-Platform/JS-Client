@@ -88,6 +88,8 @@ export class ClientError extends Error {
                 return new ClientError('Not Found', HttpStatus.HTTP_NOTFOUND);
             case 405:
                 return new ClientError('Not allowed', HttpStatus.HTTP_NOT_ALLOWED);
+            case 409:
+                return new ClientError('Conflict', HttpStatus.HTTP_CONFLICT);
             case 422:
                 return new ClientError('Unprocessable Entity', HttpStatus.HTTP_UNPROCESSABLE_ENTITY);
             case 500:
