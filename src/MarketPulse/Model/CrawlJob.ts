@@ -2,6 +2,17 @@ import {ApiRecord} from '../../Model/ApiRecord.js';
 
 export type CrawlJobStatus = 'pending' | 'started' | 'cancelled' | 'stopped' | 'finished';
 
+/** Why a crawl ended `stopped`. Mirrors apps-lib's CrawlJobStopReason. */
+export type CrawlJobStopReason =
+    | 'no_currency'
+    | 'no_parser'
+    | 'empty_listing'
+    | 'all_pages_failed'
+    | 'no_pages_registered'
+    | 'never_dispatched'
+    | 'already_running'
+    | 'run_failed';
+
 /**
  * A Market Pulse crawl job: one run of scraping a vendor. Its lifecycle (pending → started →
  * finished) drives the vendor's "last scraped" timestamp (`finishedAt`) and, on finish, triggers
@@ -29,6 +40,11 @@ export class CrawlJob {
     public total: number = 0;
     public processed: number = 0;
     public failed: number = 0;
+    /**
+     * Why a `stopped` crawl stopped (populated by list endpoints). Null for any other status, and for a
+     * crawl stopped before reasons were recorded or by a writer that gave none.
+     */
+    public stopReason: CrawlJobStopReason | null = null;
 
     public constructor(id: string, vendorId: string) {
         this.id = id;
@@ -49,6 +65,7 @@ export class CrawlJob {
         job.total = Number(raw.total ?? 0);
         job.processed = Number(raw.processed ?? 0);
         job.failed = Number(raw.failed ?? 0);
+        job.stopReason = typeof raw.stop_reason === 'string' ? raw.stop_reason as CrawlJobStopReason : null;
         return job;
     }
 }

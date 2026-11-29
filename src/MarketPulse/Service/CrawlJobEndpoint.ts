@@ -2,7 +2,7 @@ import {path} from '../../Http/Data/Path.js';
 import {QueryString} from '../../Http/Data/QueryString.js';
 import {CatalogId} from '../../Catalog/Model/CatalogId.js';
 import {CursorPagination} from '../../Model/Pagination/CursorPagination.js';
-import {CrawlJob, CrawlJobStatus} from '../Model/CrawlJob.js';
+import {CrawlJob, CrawlJobStatus, CrawlJobStopReason} from '../Model/CrawlJob.js';
 import {CrawlJobPage} from '../Model/CrawlJobPage.js';
 import {CollectionResult} from '../../Model/Result/CollectionResult.js';
 import {ObjectResult} from '../../Model/Result/ObjectResult.js';
@@ -36,11 +36,15 @@ export class CrawlJobEndpoint extends Endpoint {
         return job;
     }
 
-    /** Update a crawl job's status ('started', 'finished', 'cancelled'). */
-    public async updateStatus(crawlJobId: string, status: CrawlJobStatus): Promise<CrawlJob> {
+    /**
+     * Update a crawl job's status ('started', 'finished', 'cancelled', 'stopped').
+     *
+     * @param reason Why it stopped; accepted with 'stopped' only, and shown with the crawl.
+     */
+    public async updateStatus(crawlJobId: string, status: CrawlJobStatus, reason: CrawlJobStopReason | null = null): Promise<CrawlJob> {
         const result: ObjectResult<CrawlJob> = await this.requestObject(
             path('/pulse/crawl-jobs/:crawlJobId', {crawlJobId}),
-            {status},
+            reason === null ? {status} : {status, reason},
             CrawlJob.parse,
             'PATCH',
         );
