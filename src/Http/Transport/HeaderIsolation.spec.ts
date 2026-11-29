@@ -8,7 +8,7 @@ import {OAuthClientToken} from '../OAuthClientToken.js';
  * request inherited the token — including the ones that deliberately go out unsigned.
  */
 function authenticatedClient(): OAuthClient {
-    const client: OAuthClient = new OAuthClient(new OAuthClientOptions('https://gateway.api.attlaz.com'));
+    const client: OAuthClient = new OAuthClient(new OAuthClientOptions('https://api.attlaz.com'));
     const token: OAuthClientToken = new OAuthClientToken('SECRET-TOKEN-VALUE', 'bearer', null, 'all');
     token.expires = new Date(Date.now() + 3_600_000);
     client.setToken(token);
