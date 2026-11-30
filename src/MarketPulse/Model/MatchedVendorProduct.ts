@@ -45,6 +45,14 @@ export class MatchedVendorProduct {
         return this.matchStatus === 'pending';
     }
 
+    /**
+     * Sold below the shop's own normal price — the rule the API records as `is_promotion`. A shop that
+     * publishes no normal price is never on promotion here, however far its price dropped.
+     */
+    public get isOnPromotion(): boolean {
+        return this.originalPrice !== null && this.originalPrice > this.price;
+    }
+
     public static parse(raw: ApiRecord): MatchedVendorProduct {
         const product: MatchedVendorProduct = new MatchedVendorProduct(raw.id as string);
         product.matchId = (raw.match as string | undefined) ?? null;
