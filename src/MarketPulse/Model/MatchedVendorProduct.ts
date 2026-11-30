@@ -1,4 +1,5 @@
 import {ApiRecord} from '../../Model/ApiRecord.js';
+import {parseStockStatus, StockStatus} from './StockStatus.js';
 import {Vendor} from './Vendor.js';
 
 /**
@@ -30,7 +31,7 @@ export class MatchedVendorProduct {
     /** ISO 4217. Null falls back to the vendor's currency — never assume EUR when rendering. */
     public currency: string | null = null;
     public shippingCost: number = 0;
-    public inStock: boolean | null = null;
+    public stockStatus: StockStatus = 'unknown';
     /** The scraped attribute bag (category, tags, variant options). Keys are data, not schema. */
     public properties: Record<string, unknown> | null = null;
     public updatedAt: Date | null = null;
@@ -67,9 +68,9 @@ export class MatchedVendorProduct {
             : parseFloat(raw.original_price as string);
         product.currency = (raw.currency as string | undefined) ?? null;
         product.shippingCost = parseFloat(raw.shipping_cost as string) || 0;
-        product.inStock = typeof raw.in_stock === 'boolean' ? raw.in_stock : null;
+        product.stockStatus = parseStockStatus(raw.stock_status);
         product.properties = (raw.properties as Record<string, unknown> | undefined) ?? null;
-        product.updatedAt = raw.updated ? new Date(raw.updated as string) : null;
+        product.updatedAt = raw.updated_at ? new Date(raw.updated_at as string) : null;
 
         return product;
     }

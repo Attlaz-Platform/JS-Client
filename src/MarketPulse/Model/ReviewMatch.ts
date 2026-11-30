@@ -2,6 +2,7 @@ import {ApiRecord} from '../../Model/ApiRecord.js';
 import {MatchDecisionRule} from './MatchDecisionRule.js';
 import {MatchDecisionSource} from './MatchDecisionSource.js';
 import {ProductMatchStatus} from './ProductMatch.js';
+import {parseStockStatus, StockStatus} from './StockStatus.js';
 
 /** One side of a match, reduced to what a reviewer needs to judge it. */
 export type ReviewProduct = {
@@ -19,7 +20,7 @@ export type ReviewProduct = {
     image: string | null;
     /** Lifted out of {@link properties} because the matcher scores against it. */
     category: string | null;
-    inStock: boolean | null;
+    stockStatus: StockStatus;
     /** The scraped attribute bag (tags, variant options, …). Keys are data, not schema. */
     properties: Record<string, unknown> | null;
 };
@@ -101,7 +102,7 @@ export class ReviewMatch {
             url: (raw.url as string | undefined) ?? null,
             image: (raw.image as string | undefined) ?? null,
             category: (raw.category as string | undefined) ?? null,
-            inStock: typeof raw.in_stock === 'boolean' ? raw.in_stock : null,
+            stockStatus: parseStockStatus(raw.stock_status),
             properties: (raw.properties as Record<string, unknown> | undefined) ?? null,
         };
     }
