@@ -47,6 +47,8 @@ export class ProductOpportunity {
     public productBrand: string | null = null;
     public productSku: string | null = null;
     public ownPrice: number = 0;
+    /** The higher price the shop shows struck through; null when it shows none. */
+    public ownOriginalPrice: number | null = null;
     /**
      * What the product costs you. **Null means unknown, not free** — the API resolves a stored zero
      * to null where the catalog's source uses zero for "never entered". The same unknown is why
@@ -87,6 +89,7 @@ export class ProductOpportunity {
         opportunity.productImage = (raw.product_image as string | undefined) ?? null;
         opportunity.productBrand = (raw.product_brand as string | undefined) ?? null;
         opportunity.ownPrice = Number(raw.own_price ?? 0);
+        opportunity.ownOriginalPrice = raw.own_original_price === null || raw.own_original_price === undefined ? null : Number(raw.own_original_price);
         opportunity.currency = (raw.currency as string | undefined) ?? null;
         opportunity.variantCount = Number(raw.variant_count ?? 1);
 
