@@ -21,6 +21,9 @@ export class ProductMatchJob {
     public productsTotal: number | null = null;
     public productsProcessed: number | null = null;
     public matchesFound: number | null = null;
+    /** Written when the run completes; null while it runs and for runs from before these were stored. */
+    public matchesProposed: number | null = null;
+    public matchesAccepted: number | null = null;
     public createdAt: Date | null = null;
     public startedAt: Date | null = null;
     public completedAt: Date | null = null;
@@ -44,6 +47,8 @@ export class ProductMatchJob {
         job.productsTotal = (raw.products_total as number | undefined) ?? null;
         job.productsProcessed = (raw.products_processed as number | undefined) ?? null;
         job.matchesFound = (raw.matches_found as number | undefined) ?? null;
+        job.matchesProposed = (raw.matches_proposed as number | undefined) ?? null;
+        job.matchesAccepted = (raw.matches_accepted as number | undefined) ?? null;
         job.createdAt = raw.created_at ? new Date(raw.created_at as string) : null;
         job.startedAt = raw.started_at ? new Date(raw.started_at as string) : null;
         job.completedAt = raw.completed_at ? new Date(raw.completed_at as string) : null;
