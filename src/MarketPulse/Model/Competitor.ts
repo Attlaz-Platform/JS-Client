@@ -26,6 +26,17 @@ export class Competitor {
     public lastScrapedAt: Date | null = null;
     public lastIndexedAt: Date | null = null;
     public lastMatchedAt: Date | null = null;
+    /**
+     * Status of the newest crawl / index / match job, whatever it is — a newer failed or queued job
+     * is not visible in the dates above. Null = never run.
+     */
+    public crawlStatus: string | null = null;
+    public indexStatus: string | null = null;
+    public matchStatus: string | null = null;
+    /** Products changed since the last index. */
+    public shouldReindex: boolean = false;
+    /** This competitor, or the catalog owner, was re-indexed since the last match. */
+    public shouldRematch: boolean = false;
 
     public constructor(id: string, vendorId: string, name: string) {
         this.id = id;
@@ -50,6 +61,11 @@ export class Competitor {
         competitor.lastScrapedAt = raw.last_scraped_at ? new Date(raw.last_scraped_at as string) : null;
         competitor.lastIndexedAt = raw.last_indexed_at ? new Date(raw.last_indexed_at as string) : null;
         competitor.lastMatchedAt = raw.last_matched_at ? new Date(raw.last_matched_at as string) : null;
+        competitor.crawlStatus = (raw.crawl_status as string | undefined) ?? null;
+        competitor.indexStatus = (raw.index_status as string | undefined) ?? null;
+        competitor.matchStatus = (raw.match_status as string | undefined) ?? null;
+        competitor.shouldReindex = raw.should_reindex === true;
+        competitor.shouldRematch = raw.should_rematch === true;
 
         return competitor;
     }
