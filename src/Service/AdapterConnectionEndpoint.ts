@@ -153,4 +153,35 @@ export class AdapterConnectionEndpoint extends Endpoint {
         }
         return data;
     }
+
+    /**
+     * Run one of the connection's operations, such as `checkVatNumber`, and get its result as the API sends it:
+     * with snake_case keys, and timestamps as text.
+     *
+     * @param params the operation's arguments, named exactly as the connector documents them
+     */
+    public async runOperation<T>(connectionId: string, operation: string, params: Record<string, unknown> = {}): Promise<T> {
+        try {
+            const url: string = path('/services/:connectionId/:operation', {connectionId, operation});
+            // `_formatted`: argument names go out as they are, or `zoneId` would arrive as `zone`.
+            const body: Record<string, unknown> = {_formatted: true, operation, params};
+            const result: ObjectResult<{value: T}> = await this.requestObject(url, body, (raw: Record<string, any>): {value: T} => {
+                if (!('data' in raw)) {
+                    throw new Error('Operation result contains no data');
+                }
+                return {value: raw.data as T};
+            }, 'POST');
+
+            const data: {value: T} | null = result.getData();
+            if (data === null) {
+                throw new Error('Unable to run operation `' + operation + '`: connection not found');
+            }
+            return data.value;
+        } catch (error) {
+            if (this.httpClient.isDebugEnabled()) {
+                console.error('Failed to run connection operation: ', error);
+            }
+            throw error;
+        }
+    }
 }
