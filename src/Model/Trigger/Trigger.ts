@@ -30,7 +30,7 @@ export class Trigger extends MetaDataAware implements StateAware {
 
         const parsedData: DataValueCollection = DataValueCollection.fromObject(rawTrigger.data as any);
 
-        const trigger: Trigger = new Trigger(rawTrigger.id as string, rawTrigger.type as string, rawTrigger.project_environment as string, flowId, parsedData);
+        const trigger: Trigger = MetaDataAware.parseMetaData(new Trigger(rawTrigger.id as string, rawTrigger.type as string, rawTrigger.project_environment as string, flowId, parsedData), rawTrigger);
         trigger.target = rawTrigger.target as string;
         trigger.arguments = rawTrigger.arguments as any
         trigger.state = State.fromString(rawTrigger.state as string);
