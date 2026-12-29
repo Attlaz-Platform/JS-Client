@@ -69,7 +69,7 @@ export class FirewallEndpoint extends Endpoint {
         const cmd: string = '/system/firewall/ip_rules';
 
         try {
-            const parser = (raw: any): { success: boolean } => raw.success;
+            const parser = (raw: any): { success: boolean } => ({success: raw.success});
             const result: ObjectResult<{ success: boolean }> = await this.requestObject(cmd, {
                 ip, action, description,
             }, parser, 'PUT');

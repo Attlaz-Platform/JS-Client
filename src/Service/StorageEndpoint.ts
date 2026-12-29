@@ -41,7 +41,7 @@ export class StorageEndpoint extends Endpoint {
         const cmd: string = path('/projectenvironments/:projectEnvironmentId/storage/:storageType/:bucketKey', {projectEnvironmentId, storageType, bucketKey});
 
         try {
-            const parser = (raw: any): { deleted: boolean } => raw.deleted;
+            const parser = (raw: any): { deleted: boolean } => ({deleted: raw.deleted});
             const result: ObjectResult<{ deleted: boolean }> = await this.requestObject(cmd, null, parser, 'DELETE');
 
             const re: { deleted: boolean } | null = result.getData();
