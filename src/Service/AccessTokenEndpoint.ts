@@ -54,7 +54,7 @@ export class AccessTokenEndpoint extends Endpoint {
 
             const result: ObjectResult<UserAccessToken> = await this.requestObject(url, {
                 name,
-            }, UserAccessToken.parse, 'POST');
+            }, UserAccessToken.parse, 'PATCH');
 
             const updatedToken: UserAccessToken | null = result.getData();
             if (updatedToken === null) {

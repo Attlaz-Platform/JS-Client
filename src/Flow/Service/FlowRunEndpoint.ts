@@ -120,7 +120,7 @@ export class FlowRunEndpoint extends Endpoint {
             params.time = time;
         }
 
-        const result: ObjectResult<FlowRun> = await this.requestObject(path('/flowruns/:flowRunId', {flowRunId}), params, FlowRun.parse, 'POST');
+        const result: ObjectResult<FlowRun> = await this.requestObject(path('/flowruns/:flowRunId', {flowRunId}), params, FlowRun.parse, 'PATCH');
 
         const updatedFlowRun: FlowRun | null = result.getData();
         if (updatedFlowRun === null) {
