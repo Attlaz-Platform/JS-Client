@@ -63,7 +63,20 @@ export class TriggerEndpoint extends Endpoint {
         try {
             const url: string = path('/flows/:flowId/triggers', {flowId: trigger.flowId});
 
-            const result: ObjectResult<Trigger> = await this.requestObject(url, trigger, Trigger.parse, 'POST');
+            // `_formatted`: argument names belong to the flow and go out as they are, or `zoneId` would be stored as `zone`.
+            const body: Record<string, unknown> = {
+                _formatted: true,
+                id: trigger.id,
+                name: trigger.name,
+                description: trigger.description,
+                type: trigger.type,
+                flow: trigger.flowId,
+                project_environment: trigger.projectEnvironmentId,
+                arguments: trigger.arguments,
+                data: trigger.data.jsonSerialize(),
+                state: trigger.state,
+            };
+            const result: ObjectResult<Trigger> = await this.requestObject(url, body, Trigger.parse, 'POST');
 
             const createdTrigger: Trigger | null = result.getData();
             if (createdTrigger === null) {
