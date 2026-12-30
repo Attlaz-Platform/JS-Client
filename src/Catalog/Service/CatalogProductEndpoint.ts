@@ -63,6 +63,8 @@ export class CatalogProductEndpoint extends Endpoint {
             operations,
             (raw: unknown): unknown => raw,
             'PATCH',
+            true,
+            true,
         );
     }
 }

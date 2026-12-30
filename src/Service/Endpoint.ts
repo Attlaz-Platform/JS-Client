@@ -189,11 +189,14 @@ export abstract class Endpoint {
         return result;
     }
 
+    /** For the fields of an update: `undefined` would go out as `null`, and so clear the field. */
+    protected withoutUndefined(changes: object): Record<string, unknown> {
+        return Object.fromEntries(Object.entries(changes).filter(([, value]) => value !== undefined));
+    }
+
     /** Updates a record with only the given fields. The API keeps the others; `null` clears a field. */
     protected async patchObject<T>(action: string, changes: object, parser: (input: Record<string, any>) => T): Promise<T> {
-        // `undefined` would go out as `null`, and so clear the field
-        const sent: Record<string, unknown> = Object.fromEntries(Object.entries(changes).filter(([, value]) => value !== undefined));
-        const result: ObjectResult<T> = await this.requestObject(action, sent, parser, 'PATCH', true, true);
+        const result: ObjectResult<T> = await this.requestObject(action, this.withoutUndefined(changes), parser, 'PATCH', true, true);
         const updated: T | null = result.getData();
         if (updated === null) {
             throw new Error('Unable to read the updated record: wrong response from API for `' + action + '`');

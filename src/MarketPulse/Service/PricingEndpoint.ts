@@ -47,7 +47,7 @@ export class PricingEndpoint extends Endpoint {
     public async updateRule(pricingRuleId: string, data: Partial<PricingRuleData>): Promise<PricingRule | null> {
         const result: ObjectResult<PricingRule> = await this.requestObject(
             path('/pulse/pricing-rules/:pricingRuleId', {pricingRuleId}),
-            data,
+            this.withoutUndefined(data),
             PricingRule.parse,
             'PATCH',
         );

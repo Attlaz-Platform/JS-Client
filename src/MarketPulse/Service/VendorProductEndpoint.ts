@@ -7,6 +7,28 @@ import {VendorProductPriceHistoryEntry} from '../Model/VendorProductPriceHistory
 import {CollectionResult} from '../../Model/Result/CollectionResult.js';
 import {ObjectResult} from '../../Model/Result/ObjectResult.js';
 import {Endpoint} from '../../Service/Endpoint.js';
+import {Changes} from '../../Model/Changes.js';
+
+/** The updatable properties of VendorProduct, and their names in the API. */
+const UPDATABLE_FIELDS = {
+    name: 'name',
+    price: 'price',
+    originalPrice: 'original_price',
+    brand: 'brand',
+    shippingCost: 'shipping_cost',
+    stockStatus: 'stock_status',
+    url: 'url',
+    gtin: 'gtin',
+    image: 'image',
+    sku: 'sku',
+    manufacturerPartNumber: 'manufacturer_part_number',
+    variantGroup: 'variant_group',
+    variantAxes: 'variant_axes',
+    currency: 'currency',
+    properties: 'properties',
+} as const satisfies Partial<Record<keyof VendorProduct, string>>;
+
+export type VendorProductChanges = Changes<VendorProduct, keyof typeof UPDATABLE_FIELDS>;
 
 /**
  * Market Pulse competitor products — `/pulse/vendors/:vendorId/products`. Mirrors the PHP client's
@@ -104,35 +126,44 @@ export class VendorProductEndpoint extends Endpoint {
         return result.getData() ?? product;
     }
 
-    /** Update the mutable fields of an existing vendor product (JSON-patch style, per the API). */
+    /**
+     * Sends every mutable field of the product, so one that is not set clears what is stored. To
+     * change a few, use `updateFields`.
+     */
     public async update(product: VendorProduct): Promise<void> {
-        const operations: object[] = [
-            {op: 'add', path: 'name', value: product.name},
-            {op: 'add', path: 'price', value: product.price},
-            {op: 'add', path: 'original_price', value: product.originalPrice},
-            {op: 'add', path: 'brand', value: product.brand},
-            {op: 'add', path: 'shipping_cost', value: product.shippingCost},
-            {op: 'add', path: 'stock_status', value: product.stockStatus},
-            {op: 'add', path: 'url', value: product.url},
-            {op: 'add', path: 'gtin', value: product.gtin},
-            {op: 'add', path: 'image', value: product.image},
-            {op: 'add', path: 'sku', value: product.sku},
-            {op: 'add', path: 'manufacturer_part_number', value: product.manufacturerPartNumber},
-            {op: 'add', path: 'variant_group', value: product.variantGroup},
-            {op: 'add', path: 'variant_axes', value: product.variantAxes},
-            {op: 'add', path: 'currency', value: product.currency},
-            {op: 'add', path: 'properties', value: product.properties},
-        ];
-        // Already in wire shape; see the note in save().
-        (operations as {_formatted?: boolean})._formatted = true;
         if (product.id === null) {
             throw new Error('Unable to update vendor product: the product has no id. Save it first.');
         }
+        const {
+            name, price, originalPrice, brand, shippingCost,
+            stockStatus, url, gtin, image, sku,
+            manufacturerPartNumber, variantGroup, variantAxes, currency, properties,
+        } = product;
+        await this.updateFields(product.vendorId, product.id, {
+            name, price, originalPrice, brand, shippingCost,
+            stockStatus, url, gtin, image, sku,
+            manufacturerPartNumber, variantGroup, variantAxes, currency, properties,
+        });
+    }
+
+    /** Changes only the given fields (JSON-patch style, per the API). Throws when the product does not exist. */
+    public async updateFields(vendorId: string, productId: string, changes: VendorProductChanges): Promise<void> {
+        const operations: object[] = Object.entries(this.withoutUndefined(changes)).map(([field, value]) => {
+            const name: string | undefined = UPDATABLE_FIELDS[field as keyof typeof UPDATABLE_FIELDS];
+            if (name === undefined) {
+                throw new Error('Unable to update vendor product: `' + field + '` is not a field that can be updated');
+            }
+            return {op: 'add', path: name, value};
+        });
+        // Already in wire shape; see the note in save().
+        (operations as {_formatted?: boolean})._formatted = true;
         await this.requestObject(
-            path('/pulse/vendors/:vendorId/products/:id', {vendorId: product.vendorId, id: product.id}),
+            path('/pulse/vendors/:vendorId/products/:id', {vendorId, id: productId}),
             operations,
             (raw: unknown): unknown => raw,
             'PATCH',
+            true,
+            true,
         );
     }
 }

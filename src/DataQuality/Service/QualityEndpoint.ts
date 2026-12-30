@@ -68,7 +68,7 @@ export class QualityEndpoint extends Endpoint {
         // camelCase keys are snake_cased by the base Endpoint (autoCloseMode -> auto_close_mode).
         const result: ObjectResult<QualityDataset> = await this.requestObject(
             path('/data-quality/datasets/:datasetId', {datasetId}),
-            changes,
+            this.withoutUndefined(changes),
             QualityDataset.parse,
             'PATCH',
         );

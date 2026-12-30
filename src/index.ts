@@ -103,7 +103,7 @@ export {StorageInformation} from './Model/Storage/StorageInformation.js';
 export {StorageType} from './Model/Storage/StorageType.js';
 export {VendorProduct} from './MarketPulse/Model/VendorProduct.js';
 export {StockStatus, parseStockStatus, stockStatusFromBoolean} from './MarketPulse/Model/StockStatus.js';
-export {VendorProductEndpoint} from './MarketPulse/Service/VendorProductEndpoint.js';
+export {VendorProductEndpoint, type VendorProductChanges} from './MarketPulse/Service/VendorProductEndpoint.js';
 export {CrawlJob, CrawlJobStatus, CrawlJobStopReason} from './MarketPulse/Model/CrawlJob.js';
 export {CrawlJobPage, CrawlJobPageStatus} from './MarketPulse/Model/CrawlJobPage.js';
 export {CrawlJobEndpoint} from './MarketPulse/Service/CrawlJobEndpoint.js';

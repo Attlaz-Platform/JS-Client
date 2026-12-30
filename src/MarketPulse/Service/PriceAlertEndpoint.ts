@@ -46,7 +46,7 @@ export class PriceAlertEndpoint extends Endpoint {
     public async updateConfig(alertConfigId: string, data: Partial<PriceAlertConfigData>): Promise<PriceAlertConfig | null> {
         const result: ObjectResult<PriceAlertConfig> = await this.requestObject(
             path('/pulse/price-alert-configs/:alertConfigId', {alertConfigId}),
-            data,
+            this.withoutUndefined(data),
             PriceAlertConfig.parse,
             'PATCH',
         );
