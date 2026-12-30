@@ -7,6 +7,8 @@ import {UserType} from '../User/UserType.js';
 
 export class WorkspaceMember {
     public id: string;
+    /** Null for an invite, and from an older API */
+    public userId: string | null = null;
     public type: UserType = 'user';
     public workspaceId: string;
     public email: string;
@@ -19,6 +21,7 @@ export class WorkspaceMember {
     public static parse(rawMember: ApiRecord): WorkspaceMember {
         const member: WorkspaceMember = new WorkspaceMember();
         member.id = rawMember.id as string;
+        member.userId = (rawMember.user as string | null | undefined) ?? null;
         // An older API sends no type, and then only returns people
         member.type = (rawMember.type as UserType | null | undefined) ?? 'user';
         member.workspaceId = rawMember.workspace as string;

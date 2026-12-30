@@ -12,6 +12,9 @@ export class RunnerPool {
 
     public type: QueueSpecificationType = 'flow_run';
 
+    /** User id of the service account that the flows of this pool call the API as. Not inherited, so not part of `configuration`. */
+    public serviceUserId: string | null = null;
+
     // Resolved server-side via the configuration chain (pool → env → workspace → zone fallback).
     // Each field reports the resolved value plus the scope it came from. source === null means
     // the value is a baked-in default (nothing was found anywhere in the chain).
@@ -39,6 +42,8 @@ export class RunnerPool {
         queueSpecification.queueIdentifier = raw.queue_identifier as string;
         queueSpecification.deploymentIdentifier = raw.deployment_identifier as string;
         queueSpecification.type = raw.type as QueueSpecificationType;
+        // An older API does not send it
+        queueSpecification.serviceUserId = (raw.service_user as string | null | undefined) ?? null;
 
         // Per-field defensive parsing. Each entry falls back to a default ResolvedValue
         // if the server didn't send it or sent a malformed shape — keeps the UI alive

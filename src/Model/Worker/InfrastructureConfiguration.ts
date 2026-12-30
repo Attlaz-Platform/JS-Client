@@ -1,6 +1,9 @@
 export class InfrastructureConfiguration {
     public static readonly KEY_FLOW_RUN_ENABLED: string = 'flow_run_enabled';
 
+    /** User id of the service account that flows call the API as. Set on a runner pool only. */
+    public static readonly KEY_FLOW_RUN_SERVICE_USER: string = 'flow_run_service_user';
+
     public static readonly KEY_FLOW_RUN_VERSION: string = 'flow_run_version';
 
     public static readonly KEY_FLOW_RUN_WORKER_IMAGE: string = 'flow_run_worker_image';
