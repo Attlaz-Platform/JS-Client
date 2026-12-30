@@ -34,7 +34,7 @@ export class PriceAlertConfig {
         config.conditionType = (raw.condition_type as string | undefined) ?? '';
         config.conditionParams = (raw.condition_params as Record<string, unknown> | undefined) ?? {};
         config.productGroupId = (raw.product_group as string | undefined) ?? null;
-        config.channelId = (raw.channel_id as string | undefined) ?? '';
+        config.channelId = (raw.channel as string | undefined) ?? '';
         config.isActive = raw.is_active !== false;
         config.createdAt = raw.created_at ? new Date(raw.created_at as string) : null;
 
