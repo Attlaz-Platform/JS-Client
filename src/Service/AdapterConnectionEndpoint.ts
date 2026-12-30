@@ -170,11 +170,11 @@ export class AdapterConnectionEndpoint extends Endpoint {
                     throw new Error('Operation result contains no data');
                 }
                 return {value: raw.data as T};
-            }, 'POST');
+            }, 'POST', true, true);
 
             const data: {value: T} | null = result.getData();
             if (data === null) {
-                throw new Error('Unable to run operation `' + operation + '`: connection not found');
+                throw new Error('Unable to run operation `' + operation + '`: empty response');
             }
             return data.value;
         } catch (error) {

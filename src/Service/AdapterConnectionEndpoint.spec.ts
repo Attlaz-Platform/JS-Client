@@ -1,4 +1,5 @@
 import {expect, test} from 'vitest';
+import {ClientError} from '../Http/ClientError.js';
 import {ITransport} from '../Http/Transport/ITransport.js';
 import {AdapterConnectionEndpoint} from './AdapterConnectionEndpoint.js';
 
@@ -32,4 +33,14 @@ test('runOperation returns a result that is no object, or nothing', async () => 
 test('runOperation throws for an unknown connection', async () => {
     const {connections} = endpoint(() => { throw Object.assign(new Error('Not found'), {httpStatus: 404}); });
     await expect(connections.runOperation('con1', 'prompt')).rejects.toThrow();
+});
+
+test('runOperation says what was not found, in the words of the API', async () => {
+    const {connections} = endpoint(() => {
+        const error: ClientError = new ClientError('Not Found', 404);
+        error.response = {data: {error: {type: 'invalid_request_error', code: 'resource_missing', message: 'Light not found: 7'}}} as never;
+        throw error;
+    });
+
+    await expect(connections.runOperation('con1', 'getLight')).rejects.toMatchObject({httpStatus: 404, code: 'resource_missing', message: 'Light not found: 7'});
 });

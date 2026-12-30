@@ -150,12 +150,14 @@ export abstract class Endpoint {
         return result;
     }
 
+    /** A 404 gives a result without data, or with `throwOnNotFound` an error with the API's message. */
     public async requestObject<T>(
         action: string | QueryString,
         parameters: Parameters = null,
         parser: (input: Record<string, any>) => T,
         method: string = 'GET',
         signWithOauthToken: boolean = true,
+        throwOnNotFound: boolean = false,
     ): Promise<ObjectResult<T>> {
         parameters = this.prepareParameters(parameters);
         if (action instanceof QueryString) {
@@ -166,7 +168,7 @@ export abstract class Endpoint {
         try {
             requestResponse = await this.httpClient.request(action, parameters, method, signWithOauthToken);
         } catch (error: unknown) {
-            if ((error as ApiError).httpStatus === HttpStatus.HTTP_NOTFOUND) {
+            if (!throwOnNotFound && (error as ApiError).httpStatus === HttpStatus.HTTP_NOTFOUND) {
                 result.setData(null);
                 return result;
             }
