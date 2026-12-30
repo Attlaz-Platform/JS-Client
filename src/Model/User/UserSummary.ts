@@ -1,6 +1,6 @@
 import {State} from '../State.js';
 
-export type UserSummaryType = 'user' | 'system';
+export type UserSummaryType = 'user' | 'service' | 'system';
 
 /**
  * Display-safe view of a user (no email/PII). Resolved via UserEndpoint.getSummaries().

@@ -251,6 +251,7 @@ export {UserAction} from './Model/User/UserAction.js';
 export type {UserActionFilter} from './Model/User/UserActionFilter.js';
 export {UserSummary} from './Model/User/UserSummary.js';
 export type {UserSummaryType} from './Model/User/UserSummary.js';
+export type {UserType} from './Model/User/UserType.js';
 export {PasswordCheck} from './Model/User/PasswordCheck.js';
 export type {PasswordCheckCode, PasswordStrength} from './Model/User/PasswordCheck.js';
 export {RunnerImage} from './Model/Runner/RunnerImage.js';

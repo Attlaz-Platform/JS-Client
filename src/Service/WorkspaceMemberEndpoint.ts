@@ -3,6 +3,7 @@ import {QueryString} from '../Http/Data/QueryString.js';
 import {CursorPagination} from '../Model/Pagination/CursorPagination.js';
 import {CollectionResult} from '../Model/Result/CollectionResult.js';
 import {ObjectResult} from '../Model/Result/ObjectResult.js';
+import {UserType} from '../Model/User/UserType.js';
 import {WorkspaceMember, WorkspaceMemberChanges} from '../Model/Workspace/WorkspaceMember.js';
 import {WorkspaceMemberInvite} from '../Model/Workspace/WorkspaceMemberInvite.js';
 import {WorkspaceMemberInvite2} from '../Model/Workspace/WorkspaceMemberInvite2.js';
@@ -10,9 +11,13 @@ import {WorkspaceMemberRole} from '../Model/Workspace/WorkspaceMemberRole.js';
 import {Endpoint} from './Endpoint.js';
 
 export class WorkspaceMemberEndpoint extends Endpoint {
-    public async getByWorkspace(workspaceId: string, pagination: CursorPagination | null = null): Promise<CollectionResult<WorkspaceMember>> {
+    /** Returns people and pending invites, unless `types` asks for something else. */
+    public async getByWorkspace(workspaceId: string, pagination: CursorPagination | null = null, types: UserType[] | null = null): Promise<CollectionResult<WorkspaceMember>> {
         const queryString: QueryString = new QueryString(path('workspaces/:workspaceId/members', {workspaceId}));
         queryString.addPagination(pagination);
+        if (types !== null) {
+            queryString.set('type', types);
+        }
 
         const result: CollectionResult<WorkspaceMember> = await this.requestCollection(queryString, WorkspaceMember.parse);
 

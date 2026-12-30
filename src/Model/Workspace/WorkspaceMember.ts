@@ -3,9 +3,11 @@ import {WorkspaceMemberInviteState} from './WorkspaceMemberInviteState.js';
 import {Utils} from '../../Utils.js';
 import {ApiRecord} from '../ApiRecord.js';
 import {Changes} from '../Changes.js';
+import {UserType} from '../User/UserType.js';
 
 export class WorkspaceMember {
     public id: string;
+    public type: UserType = 'user';
     public workspaceId: string;
     public email: string;
     public invite: boolean;
@@ -17,6 +19,8 @@ export class WorkspaceMember {
     public static parse(rawMember: ApiRecord): WorkspaceMember {
         const member: WorkspaceMember = new WorkspaceMember();
         member.id = rawMember.id as string;
+        // An older API sends no type, and then only returns people
+        member.type = (rawMember.type as UserType | null | undefined) ?? 'user';
         member.workspaceId = rawMember.workspace as string;
 
         member.email = rawMember.email as string;
