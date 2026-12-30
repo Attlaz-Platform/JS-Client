@@ -1,5 +1,5 @@
 import {path} from '../Http/Data/Path.js';
-import {AdapterConnection} from '../Model/Adapter/AdapterConnection.js';
+import {AdapterConnection, AdapterConnectionChanges} from '../Model/Adapter/AdapterConnection.js';
 import {parseTestConnectionResult, TestConnectionResult} from '../Model/Adapter/TestConnectionResult.js';
 import {ObjectResult} from '../Model/Result/ObjectResult.js';
 import {CollectionResult} from '../Model/Result/CollectionResult.js';
@@ -95,6 +95,11 @@ export class AdapterConnectionEndpoint extends Endpoint {
             }
             throw error;
         }
+    }
+
+    /** Changes only the given fields. */
+    public async updateConnection(connectionId: string, changes: AdapterConnectionChanges): Promise<AdapterConnection> {
+        return await this.patchObject(path('/connections/:connectionId', {connectionId}), changes, AdapterConnection.parse);
     }
 
     /**

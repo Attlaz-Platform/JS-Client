@@ -2,6 +2,7 @@ import {MetaDataWithIconAware} from '../../Core/MetaDataWithIconAware.js';
 import {ApiRecord} from '../ApiRecord.js';
 import {State} from '../State.js';
 import {StateAware} from '../StateAware.js';
+import {Changes} from '../Changes.js';
 
 export class CodeSource extends MetaDataWithIconAware implements StateAware {
     public id: string;
@@ -35,3 +36,5 @@ export class CodeSource extends MetaDataWithIconAware implements StateAware {
         return codeSource;
     }
 }
+
+export type CodeSourceChanges = Changes<CodeSource, 'codeSourceAccountId' | 'repository' | 'branch' | 'platformId' | 'buildStrategyId' | 'runStrategyId' | 'description' | 'state', 'description'>;

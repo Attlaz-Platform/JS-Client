@@ -1,6 +1,7 @@
 import {StateAware} from '../StateAware.js';
 import {State} from '../State.js';
 import {ApiRecord} from '../ApiRecord.js';
+import {Changes} from '../Changes.js';
 
 export class User implements StateAware {
     public id: string;
@@ -46,3 +47,5 @@ export class User implements StateAware {
         return user;
     }
 }
+
+export type UserChanges = Changes<User, 'name' | 'phone' | 'language' | 'time_zone' | 'locale' | 'date_format' | 'time_format' | 'number_format' | 'picture', 'phone' | 'language' | 'time_zone' | 'locale' | 'date_format' | 'time_format' | 'number_format' | 'picture'>;

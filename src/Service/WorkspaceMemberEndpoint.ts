@@ -3,7 +3,7 @@ import {QueryString} from '../Http/Data/QueryString.js';
 import {CursorPagination} from '../Model/Pagination/CursorPagination.js';
 import {CollectionResult} from '../Model/Result/CollectionResult.js';
 import {ObjectResult} from '../Model/Result/ObjectResult.js';
-import {WorkspaceMember} from '../Model/Workspace/WorkspaceMember.js';
+import {WorkspaceMember, WorkspaceMemberChanges} from '../Model/Workspace/WorkspaceMember.js';
 import {WorkspaceMemberInvite} from '../Model/Workspace/WorkspaceMemberInvite.js';
 import {WorkspaceMemberInvite2} from '../Model/Workspace/WorkspaceMemberInvite2.js';
 import {WorkspaceMemberRole} from '../Model/Workspace/WorkspaceMemberRole.js';
@@ -90,5 +90,10 @@ export class WorkspaceMemberEndpoint extends Endpoint {
             }
             throw error;
         }
+    }
+
+    /** Changes only the given fields. */
+    public async updateMember(workspaceId: string, memberId: string, changes: WorkspaceMemberChanges): Promise<WorkspaceMember> {
+        return await this.patchObject(path('/workspaces/:workspaceId/members/:memberId', {workspaceId, memberId}), changes, WorkspaceMember.parse);
     }
 }

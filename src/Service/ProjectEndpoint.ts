@@ -1,5 +1,5 @@
 import {path} from '../Http/Data/Path.js';
-import {Project} from '../Model/Project/Project.js';
+import {Project, ProjectChanges} from '../Model/Project/Project.js';
 import {CollectionResult} from '../Model/Result/CollectionResult.js';
 import {ObjectResult} from '../Model/Result/ObjectResult.js';
 import {QueryString} from '../Http/Data/QueryString.js';
@@ -66,5 +66,10 @@ export class ProjectEndpoint extends Endpoint {
             }
             throw error;
         }
+    }
+
+    /** Changes only the given fields. */
+    public async update(projectId: string, changes: ProjectChanges): Promise<Project> {
+        return await this.patchObject(path('/projects/:projectId', {projectId}), changes, Project.parse);
     }
 }

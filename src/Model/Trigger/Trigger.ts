@@ -3,6 +3,7 @@ import {StateAware} from '../StateAware.js';
 import {MetaDataAware} from '../../Core/MetaDataAware.js';
 import {DataValueCollection} from '../DataValueCollection.js';
 import {ApiRecord} from '../ApiRecord.js';
+import {Changes} from '../Changes.js';
 
 export class Trigger extends MetaDataAware implements StateAware {
     public id: string;
@@ -43,3 +44,5 @@ export class Trigger extends MetaDataAware implements StateAware {
         return this.data;
     }
 }
+
+export type TriggerChanges = Changes<Trigger, 'name' | 'description' | 'arguments' | 'data' | 'state', 'name' | 'description' | 'arguments'>;

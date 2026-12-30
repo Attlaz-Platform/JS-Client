@@ -1,5 +1,5 @@
 import {path} from '../Http/Data/Path.js';
-import {Trigger} from '../Model/Trigger/Trigger.js';
+import {Trigger, TriggerChanges} from '../Model/Trigger/Trigger.js';
 import {Utils} from '../Utils.js';
 import {CollectionResult} from '../Model/Result/CollectionResult.js';
 import {ObjectResult} from '../Model/Result/ObjectResult.js';
@@ -90,5 +90,12 @@ export class TriggerEndpoint extends Endpoint {
 
             throw error;
         }
+    }
+
+    /** Changes only the given fields. */
+    public async update(triggerId: string, changes: TriggerChanges): Promise<Trigger> {
+        // `_formatted`: see `save`
+        const body: Record<string, unknown> = {...changes, _formatted: true, data: changes.data?.jsonSerialize()};
+        return await this.patchObject(path('/triggers/:triggerId', {triggerId}), body, Trigger.parse);
     }
 }

@@ -4,6 +4,7 @@ import {LogLevel} from '../../Logging/Model/LogLevel.js';
 import {StateAware} from '../StateAware.js';
 import {MetaDataAware} from '../../Core/MetaDataAware.js';
 import {ApiRecord} from '../ApiRecord.js';
+import {Changes} from '../Changes.js';
 
 export class Subscriber extends MetaDataAware implements StateAware {
     public id: string;
@@ -46,3 +47,5 @@ export class Subscriber extends MetaDataAware implements StateAware {
         return this.logLevelThreshold !== null;
     }
 }
+
+export type SubscriberChanges = Changes<Subscriber, 'eventTypes' | 'channelIds' | 'logLevelThreshold' | 'state'>;

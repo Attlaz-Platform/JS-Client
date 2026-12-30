@@ -2,6 +2,7 @@ import {State} from '../State.js';
 import {StateAware} from '../StateAware.js';
 import {MetaDataAware} from '../../Core/MetaDataAware.js';
 import {ApiRecord} from '../ApiRecord.js';
+import {Changes} from '../Changes.js';
 
 export class Project extends MetaDataAware implements StateAware {
     public id: string;
@@ -31,3 +32,5 @@ export class Project extends MetaDataAware implements StateAware {
         return project;
     }
 }
+
+export type ProjectChanges = Changes<Project, 'key' | 'name' | 'defaultEnvironmentId' | 'state'>;

@@ -4,6 +4,7 @@ import {State} from '../State.js';
 import {ApiRecord} from '../ApiRecord.js';
 import {MetaDataAware} from '../../Core/MetaDataAware.js';
 import {AdapterConnectionStatus} from './AdapterConnectionStatus.js';
+import {Changes} from '../Changes.js';
 
 export class AdapterConnection extends MetaDataAware implements StateAware {
     public id: string;
@@ -26,3 +27,5 @@ export class AdapterConnection extends MetaDataAware implements StateAware {
         return adapterConnection;
     }
 }
+
+export type AdapterConnectionChanges = Changes<AdapterConnection, 'key' | 'name' | 'state', 'name'>;

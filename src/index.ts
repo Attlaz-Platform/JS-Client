@@ -32,7 +32,7 @@ export {UserAccessTokenStatus} from './Model/AccessToken/UserAccessTokenStatus.j
 
 export {Adapter} from './Model/Adapter/Adapter.js';
 export {AdapterConfiguration} from './Model/Adapter/AdapterConfiguration.js';
-export {AdapterConnection} from './Model/Adapter/AdapterConnection.js';
+export {AdapterConnection, type AdapterConnectionChanges} from './Model/Adapter/AdapterConnection.js';
 export {ConnectionBundle} from './Model/Connection/ConnectionBundle.js';
 export {McpAccess} from './Model/Mcp/McpAccess.js';
 export {AdapterCategory} from './Model/Adapter/AdapterCategory.js';
@@ -72,7 +72,7 @@ export {FilterOperator} from './Model/Filter/FilterOperator.js';
 export {CursorPagination} from './Model/Pagination/CursorPagination.js';
 /** Messaging * */
 
-export {Channel} from './Model/Messaging/Channel/Channel.js';
+export {Channel, type ChannelChanges} from './Model/Messaging/Channel/Channel.js';
 export {ChannelData} from './Model/Messaging/Channel/ChannelData.js';
 export {ChannelType} from './Model/Messaging/Channel/ChannelType.js';
 
@@ -82,16 +82,16 @@ export {SlackChannelData} from './Model/Messaging/Channel/SlackChannelData.js';
 export {SmsChannelData} from './Model/Messaging/Channel/SmsChannelData.js';
 export {WebhookChannelData} from './Model/Messaging/Channel/WebhookChannelData.js';
 
-export {Subscriber} from './Model/Messaging/Subscriber.js';
+export {Subscriber, type SubscriberChanges} from './Model/Messaging/Subscriber.js';
 export {ChannelHistory} from './Model/Messaging/ChannelHistory.js';
 /** Project * */
 
 export {PlatformLanguage} from './Model/Project/PlatformLanguage.js';
-export {Project} from './Model/Project/Project.js';
+export {Project, type ProjectChanges} from './Model/Project/Project.js';
 export {CodeDeploy} from './Model/Project/CodeDeploy.js';
 export {ProjectDeployCommit} from './Model/Project/ProjectDeployCommit.js';
 export {CodeDeployStatus} from './Model/Project/CodeDeployStatus.js';
-export {ProjectEnvironment} from './Model/Project/ProjectEnvironment.js';
+export {ProjectEnvironment, type ProjectEnvironmentChanges} from './Model/Project/ProjectEnvironment.js';
 export {ProjectEnvironmentType} from './Model/Project/ProjectEnvironmentType.js';
 
 /** Result * */
@@ -191,7 +191,7 @@ export {StorageItemInformation} from './Model/Storage/StorageItemInformation.js'
 export {SearchResult} from './Model/Search/SearchResult.js';
 
 /** Trigger * */
-export {Trigger} from './Model/Trigger/Trigger.js';
+export {Trigger, type TriggerChanges} from './Model/Trigger/Trigger.js';
 /** Worker* */
 export {Platform} from './Model/Worker/Platform.js';
 export {Timezone} from './Model/Timezone.js';
@@ -201,7 +201,7 @@ export {InfrastructureConfiguration} from './Model/Worker/InfrastructureConfigur
 
 
 /** Deployment * */
-export {CodeSource} from './Model/Deployment/CodeSource.js';
+export {CodeSource, type CodeSourceChanges} from './Model/Deployment/CodeSource.js';
 export {CodeSourceAccount} from './Model/Deployment/CodeSourceAccount.js';
 export {SourcesAccountRepository} from './Model/Deployment/SourcesAccountRepository.js';
 export {SourcesAccountRepositoryBranch} from './Model/Deployment/SourcesAccountRepositoryBranch.js';
@@ -209,7 +209,7 @@ export {CodeSourceBuildStrategy} from './Model/Deployment/CodeSourceBuildStrateg
 export {CodeSourceRunStrategy} from './Model/Deployment/CodeSourceRunStrategy.js';
 /** Workspace * */
 export {Workspace} from './Model/Workspace/Workspace.js';
-export {WorkspaceMember} from './Model/Workspace/WorkspaceMember.js';
+export {WorkspaceMember, type WorkspaceMemberChanges} from './Model/Workspace/WorkspaceMember.js';
 export {WorkspaceMemberInvite} from './Model/Workspace/WorkspaceMemberInvite.js';
 export {WorkspaceMemberInvite2} from './Model/Workspace/WorkspaceMemberInvite2.js';
 export {WorkspaceMemberInviteState} from './Model/Workspace/WorkspaceMemberInviteState.js';
@@ -233,7 +233,7 @@ export {StorageStatus} from './Model/InfrastructureStatus/StorageStatus.js';
 export {State} from './Model/State.js';
 export {StateAware} from './Model/StateAware.js';
 /** Flow * */
-export {Flow} from './Flow/Model/Flow.js';
+export {Flow, type FlowChanges} from './Flow/Model/Flow.js';
 export {FlowRun} from './Flow/Model/FlowRun.js';
 export {FlowRunHistory} from './Flow/Model/FlowRunHistory.js';
 export {FlowRunHistoryStatus} from './Flow/Model/FlowRunHistoryStatus.js';
@@ -245,7 +245,7 @@ export {FlowRunStats} from './Flow/Model/FlowRunStats.js';
 export {FlowSummary} from './Flow/Model/FlowSummary.js';
 export {FlowTemplate} from './Flow/Model/FlowTemplate.js';
 
-export {User} from './Model/User/User.js';
+export {User, type UserChanges} from './Model/User/User.js';
 export {UserAuthProvider} from './Model/User/UserAuthProvider.js';
 export {UserAction} from './Model/User/UserAction.js';
 export type {UserActionFilter} from './Model/User/UserActionFilter.js';

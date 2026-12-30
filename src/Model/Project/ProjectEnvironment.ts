@@ -3,6 +3,7 @@ import {StateAware} from '../StateAware.js';
 import {ApiRecord} from '../ApiRecord.js';
 import {MetaDataAware} from '../../Core/MetaDataAware.js';
 import {ProjectEnvironmentType} from './ProjectEnvironmentType.js';
+import {Changes} from '../Changes.js';
 
 export class ProjectEnvironment extends MetaDataAware implements StateAware {
     public id: string;
@@ -27,3 +28,5 @@ export class ProjectEnvironment extends MetaDataAware implements StateAware {
         return projectEnvironment;
     }
 }
+
+export type ProjectEnvironmentChanges = Changes<ProjectEnvironment, 'key' | 'name' | 'codeSourceId' | 'parentId' | 'defaultRunnerPoolId' | 'type' | 'state', 'codeSourceId' | 'parentId' | 'defaultRunnerPoolId'>;

@@ -3,6 +3,7 @@ import {Utils} from '../../Utils.js';
 import {StateAware} from '../../Model/StateAware.js';
 import {MetaDataAware} from '../../Core/MetaDataAware.js';
 import {ApiRecord} from '../../Model/ApiRecord.js';
+import {Changes} from '../../Model/Changes.js';
 
 export class Flow extends MetaDataAware implements StateAware {
     public id: string;
@@ -33,3 +34,5 @@ export class Flow extends MetaDataAware implements StateAware {
         return flow;
     }
 }
+
+export type FlowChanges = Changes<Flow, 'key' | 'name' | 'description' | 'isDirect' | 'state' | 'parallelLimit' | 'codeSourceId' | 'runStrategyId' | 'runnerPoolId', 'description' | 'codeSourceId' | 'runStrategyId' | 'runnerPoolId'>;

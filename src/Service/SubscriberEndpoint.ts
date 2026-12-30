@@ -1,5 +1,5 @@
 import {path} from '../Http/Data/Path.js';
-import {Subscriber} from '../Model/Messaging/Subscriber.js';
+import {Subscriber, SubscriberChanges} from '../Model/Messaging/Subscriber.js';
 import {CollectionResult} from '../Model/Result/CollectionResult.js';
 import {ObjectResult} from '../Model/Result/ObjectResult.js';
 import {CursorPagination} from '../Model/Pagination/CursorPagination.js';
@@ -36,5 +36,10 @@ export class SubscriberEndpoint extends Endpoint {
             throw new Error('Subscriber not created');
         }
         return createdSubscriber;
+    }
+
+    /** Changes only the given fields. */
+    public async update(subscriberId: string, changes: SubscriberChanges): Promise<Subscriber> {
+        return await this.patchObject(path('/subscribers/:subscriberId', {subscriberId}), changes, Subscriber.parseRaw);
     }
 }

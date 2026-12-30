@@ -1,5 +1,5 @@
 import {path} from '../Http/Data/Path.js';
-import {ProjectEnvironment} from '../Model/Project/ProjectEnvironment.js';
+import {ProjectEnvironment, ProjectEnvironmentChanges} from '../Model/Project/ProjectEnvironment.js';
 import {CollectionResult} from '../Model/Result/CollectionResult.js';
 import {ObjectResult} from '../Model/Result/ObjectResult.js';
 import {HttpStatus} from '../Http/HttpStatus.js';
@@ -50,5 +50,10 @@ export class ProjectEnvironmentEndpoint extends Endpoint {
 
             throw error;
         }
+    }
+
+    /** Changes only the given fields. */
+    public async update(projectEnvironmentId: string, changes: ProjectEnvironmentChanges): Promise<ProjectEnvironment> {
+        return await this.patchObject(path('/projectenvironments/:projectEnvironmentId', {projectEnvironmentId}), changes, ProjectEnvironment.parse);
     }
 }

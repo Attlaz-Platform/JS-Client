@@ -4,6 +4,7 @@ import {StateAware} from '../../StateAware.js';
 import {MetaDataAware} from '../../../Core/MetaDataAware.js';
 import {ChannelType} from './ChannelType.js';
 import {ApiRecord} from '../../ApiRecord.js';
+import {Changes} from '../../Changes.js';
 
 export class Channel extends MetaDataAware implements StateAware {
     public id: string;
@@ -35,3 +36,5 @@ export class Channel extends MetaDataAware implements StateAware {
         return channel;
     }
 }
+
+export type ChannelChanges = Changes<Channel, 'name' | 'type' | 'data' | 'state' | 'workspaces' | 'isPrivate' | 'singleUse'>;

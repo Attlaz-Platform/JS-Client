@@ -1,6 +1,6 @@
 import {path} from '../Http/Data/Path.js';
 import {UserAuthProvider} from '../Model/User/UserAuthProvider.js';
-import {User} from '../Model/User/User.js';
+import {User, UserChanges} from '../Model/User/User.js';
 import {UserSummary, UserSummaryType} from '../Model/User/UserSummary.js';
 import {PasswordCheck, PasswordCheckCode, PasswordStrength} from '../Model/User/PasswordCheck.js';
 import {ObjectResult} from '../Model/Result/ObjectResult.js';
@@ -81,7 +81,14 @@ export class UserEndpoint extends Endpoint {
         return data;
     }
 
-    public async update(user: User): Promise<User> {
+    /** Sends every field of the user. Prefer the form with only the changed fields. */
+    public async update(user: User): Promise<User>;
+    /** Changes only the given fields. */
+    public async update(userId: string, changes: UserChanges): Promise<User>;
+    public async update(user: User | string, changes: UserChanges = {}): Promise<User> {
+        if (typeof user === 'string') {
+            return await this.patchObject(path('/users/:userId', {userId: user}), changes, User.parse);
+        }
         try {
             const url: string = path('/users/:id', {id: user.id});
             const result: ObjectResult<User> = await this.requestObject(url, user, User.parse, 'POST');

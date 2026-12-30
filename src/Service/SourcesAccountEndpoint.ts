@@ -1,6 +1,6 @@
 import {path} from '../Http/Data/Path.js';
 import {CodeSourceAccount} from '../Model/Deployment/CodeSourceAccount.js';
-import {CodeSource} from '../Model/Deployment/CodeSource.js';
+import {CodeSource, CodeSourceChanges} from '../Model/Deployment/CodeSource.js';
 import {CollectionResult} from '../Model/Result/CollectionResult.js';
 import {ObjectResult} from '../Model/Result/ObjectResult.js';
 import {SourcesAccountRepository} from '../Model/Deployment/SourcesAccountRepository.js';
@@ -120,5 +120,10 @@ export class SourcesAccountEndpoint extends Endpoint {
             }
             throw ex;
         }
+    }
+
+    /** Changes only the given fields. */
+    public async updateCodeSource(codeSourceId: string, changes: CodeSourceChanges): Promise<CodeSource> {
+        return await this.patchObject(path('/codesources/:codeSourceId', {codeSourceId}), changes, CodeSource.parse);
     }
 }

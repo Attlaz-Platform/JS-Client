@@ -1,5 +1,5 @@
 import {path} from '../Http/Data/Path.js';
-import {Channel} from '../Model/Messaging/Channel/Channel.js';
+import {Channel, ChannelChanges} from '../Model/Messaging/Channel/Channel.js';
 import {ChannelHistory} from '../Model/Messaging/ChannelHistory.js';
 import {ObjectResult} from '../Model/Result/ObjectResult.js';
 import {CollectionResult} from '../Model/Result/CollectionResult.js';
@@ -86,6 +86,11 @@ export class ChannelEndpoint extends Endpoint {
             }
             throw ex;
         }
+    }
+
+    /** Changes only the given fields. */
+    public async update(channelId: string, changes: ChannelChanges): Promise<Channel> {
+        return await this.patchObject(path('/channels/:channelId', {channelId}), changes, Channel.parse);
     }
 
     public async testChannel(subscriberChannel: Channel): Promise<boolean> {

@@ -2,6 +2,7 @@ import {State} from '../State.js';
 import {WorkspaceMemberInviteState} from './WorkspaceMemberInviteState.js';
 import {Utils} from '../../Utils.js';
 import {ApiRecord} from '../ApiRecord.js';
+import {Changes} from '../Changes.js';
 
 export class WorkspaceMember {
     public id: string;
@@ -35,3 +36,5 @@ export class WorkspaceMember {
         return member;
     }
 }
+
+export type WorkspaceMemberChanges = Changes<WorkspaceMember, 'roleId' | 'state'>;

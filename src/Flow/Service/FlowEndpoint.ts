@@ -2,7 +2,7 @@ import {path} from '../../Http/Data/Path.js';
 import {Parameters} from '../../Http/Data/Parameters.js';
 import {QueryString} from '../../Http/Data/QueryString.js';
 import {HttpStatus} from '../../Http/HttpStatus.js';
-import {Flow} from '../Model/Flow.js';
+import {Flow, FlowChanges} from '../Model/Flow.js';
 import {FlowSummary} from '../Model/FlowSummary.js';
 import {CursorPagination} from '../../Model/Pagination/CursorPagination.js';
 import {CollectionResult} from '../../Model/Result/CollectionResult.js';
@@ -92,5 +92,10 @@ export class FlowEndpoint extends Endpoint {
             }
             throw e;
         }
+    }
+
+    /** Changes only the given fields. */
+    public async update(flowId: string, changes: FlowChanges): Promise<Flow> {
+        return await this.patchObject(path('/flows/:flowId', {flowId}), changes, Flow.parse);
     }
 }
